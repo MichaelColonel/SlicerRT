@@ -1029,7 +1029,7 @@ void vtkSlicerU70RoomGeoLogic::ShowMarkupsNodes(vtkMRMLU70RoomGeoNode* parameter
       this->GetMRMLScene()->GetFirstNodeByName(markupName.c_str()) );
     if (!markupsNode)
     {
-      vtkErrorMacro("ShowModelsNodes: Unable to access markups: " << markupName.c_str());
+      vtkErrorMacro("ShowMarkupsNodes: Unable to access markups: " << markupName.c_str());
       continue;
     }
     markupsNode->GetDisplayNode()->SetVisibility(show);
@@ -1047,7 +1047,7 @@ void vtkSlicerU70RoomGeoLogic::ShowModelsNodes(vtkMRMLU70RoomGeoNode* parameterN
   }
   if (!parameterNode)
   {
-    vtkErrorMacro("ShowMarkupsNodes: Invalid parameter set node");
+    vtkErrorMacro("ShowModelsNodes: Invalid parameter set node");
     return;
   }
   std::list<std::string> modelsNames;

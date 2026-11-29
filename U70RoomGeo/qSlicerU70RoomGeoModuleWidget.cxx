@@ -44,6 +44,8 @@
 #include <vtkMRMLScene.h>
 #include <vtkMRMLSubjectHierarchyNode.h>
 #include <vtkMRMLCameraNode.h>
+#include <vtkMRMLLayoutLogic.h>
+#include <vtkMRMLLayoutNode.h>
 #include <vtkMRMLViewNode.h>
 #include <vtkMRMLLinearTransformNode.h>
 #include <vtkMRMLMarkupsFiducialNode.h>
@@ -76,6 +78,7 @@ public:
 
   vtkSmartPointer<vtkSlicerU70RoomGeoLogic> logic() const;
   vtkSlicerChannel26RoomRobotsTransformLogic* channel26RobotsLogic() const;
+  void set3DViewFixedReferenceCamera(int threeDWidgetNumber, const std::array< double, 3 >& vupVector);
 
   qMRMLThreeDView* get3DView() const;
   vtkMRMLCameraNode* get3DViewCameraNode() const;
@@ -135,6 +138,82 @@ QString qSlicerU70RoomGeoModuleWidgetPrivate::getTreatmentRoomGeometryFile() con
     return "Channel26Cabin3Geometry";
   }
   return QString();
+}
+
+//-----------------------------------------------------------------------------
+void qSlicerU70RoomGeoModuleWidgetPrivate::set3DViewFixedReferenceCamera(int threeDWidgetNumber,
+  const std::array< double, 3 >& vupVector)
+{
+  qMRMLThreeDView* threeDView = this->getLayoutManager()->threeDWidget(threeDWidgetNumber)->threeDView();
+  if (!threeDView)
+  {
+    return;
+  }
+  vtkMRMLCameraNode* cameraNode = threeDView->cameraNode();
+  if (!cameraNode)
+  {
+    return;
+  }
+
+  if (!this->ParameterNode && this->channel26RobotsLogic())
+  {
+    return;
+  }
+  vtkMRMLLinearTransformNode* transformNode = this->channel26RobotsLogic()->UpdateFixedReferenceToRasTransform(
+    this->ParameterNode->GetChannel26GeometryNode());
+
+  double sourcePosition[4] = { 0.0, 0.0, 0.0, 1.0 };
+  switch (threeDWidgetNumber)
+  {
+  case 0:
+    sourcePosition[0] = 0.;
+    sourcePosition[1] = -10000.;
+    sourcePosition[2] = 0.;
+    break;
+  case 1:
+    sourcePosition[0] = -10000.;
+    sourcePosition[1] = 0.;
+    sourcePosition[2] = 0.;
+    break;
+  case 2:
+    sourcePosition[0] = 0.;
+    sourcePosition[1] = 0.;
+    sourcePosition[2] = -10000.;
+    break;
+  default:
+    sourcePosition[0] = 0.;
+    sourcePosition[1] = -10000.;
+    sourcePosition[2] = 0.;
+    break;
+  }
+
+  double isocenter[4] = { 0.0, 0.0, 0.0, 1.0 }; // isocenter in FixedReference is 9.0.0
+  if (transformNode)
+  {
+    vtkNew<vtkMatrix4x4> mat;
+    transformNode->GetMatrixTransformToWorld(mat);
+
+    double vupBeam[4] = { vupVector[0], vupVector[1], vupVector[2], 0. };
+    double vupCamera[4];
+
+    mat->MultiplyPoint( vupBeam, vupCamera);
+    double sourcePositionWorld[4];
+    mat->MultiplyPoint( sourcePosition, sourcePositionWorld);
+    cameraNode->SetPosition(sourcePositionWorld);
+    double isocenterWorld[4] = {};
+    mat->MultiplyPoint(isocenter, isocenterWorld);
+    cameraNode->SetFocalPoint(isocenterWorld);
+    cameraNode->SetViewUp(vupCamera);
+    cameraNode->ResetClippingRange();
+
+    // Setup camera within FixedReference frame
+    // Get FixedReference -> RAS transform matrix
+//    transformNode->GetMatrixTransformToParent(mat);
+    // Apply FixedReference -> RAS transform matrix to the camera node
+    cameraNode->SetAppliedTransform(mat);
+    // Observe FixedReference -> RAS transform node by the camera node
+    cameraNode->SetAndObserveTransformNodeID(transformNode->GetID());
+  }
 }
 
 //-----------------------------------------------------------------------------
@@ -427,6 +506,12 @@ void qSlicerU70RoomGeoModuleWidget::onLoadTreatmentRoomButtonClicked()
     d->getLayoutManager()->pauseRender();
     loadedParts = d->logic()->LoadTreatmentMachineComponents(d->ParameterNode);
     d->getLayoutManager()->resumeRender();
+    if (loadedParts.size())
+    {
+      d->getLayoutManager()->setLayout(vtkMRMLLayoutNode::SlicerLayoutTriple3DEndoscopyView);
+      vtkMRMLLayoutNode* layoutNode = d->getLayoutManager()->layoutLogic()->GetLayoutNode();
+      layoutNode->Modified();
+    }
   }
   // TODO: Unable collision detection later when models will be OK
 /*
@@ -514,17 +599,29 @@ void qSlicerU70RoomGeoModuleWidget::onLoadTreatmentRoomButtonClicked()
     Q_UNUSED(tablePlaneFiducialsNode);
     Q_UNUSED(tableIsocenterFiducialsNode);
 
+    d->getLayoutManager()->resumeRender();
+
     // Update channel-26 geometry node
     channel26GeometryNode->Modified();
 
-//    d->logic()->ShowMarkupsNodes(d->ParameterNode, true);
-//    d->logic()->ShowModelsNodes(d->ParameterNode, true);
-    d->CheckBox_ShowModels->setChecked(true);
-    d->CheckBox_ShowMarkups->setChecked(true);
+    constexpr std::array< double, 3 > one{ 1., 0., 0.};
+    d->set3DViewFixedReferenceCamera(0, one);
 
-    d->getLayoutManager()->resumeRender();
+    constexpr std::array< double, 3 > two{ 0., -1., 0.};
+    d->set3DViewFixedReferenceCamera(1, two);
+
+    constexpr std::array< double, 3 > three{ 0., -1., 0.};
+    d->set3DViewFixedReferenceCamera(2, three);
+
+//    d->logic()->ShowMarkupsNodes(d->ParameterNode, false);
+//    d->logic()->ShowModelsNodes(d->ParameterNode, true);
+
   }
   QApplication::restoreOverrideCursor();
+
+  emit d->CheckBox_ShowMarkups->toggled(false);
+  emit d->CheckBox_FixedReferenceCamera->toggled(true);
+
   d->TimerGeometryUpdater->start();
 }
 
@@ -1418,6 +1515,7 @@ void qSlicerU70RoomGeoModuleWidget::updateTabletopIsocenterPosition()
     qDebug() << Q_FUNC_INFO << ": TableTop->CarmRobotBaseFixed orig: X, Y, Z" << res[0] << ' ' << res[1] << ' ' << res[2];
   }
 */
+/**
   markupsNode->GetNthControlPointPositionWorld(0, pointRAS);
   pointRAS[0] *= -1.;
   pointRAS[1] *= -1.;
@@ -1427,7 +1525,11 @@ void qSlicerU70RoomGeoModuleWidget::updateTabletopIsocenterPosition()
     patientIsoFlag = true;
     d->CoordinatesWidget_CarmHomePatientIsocenter->setCoordinates(patientIsoInCarmHome);
   }
-
+*/
+  const double* coordPtr = d->CoordinatesWidget_CarmHomePatientIsocenter->coordinates();
+  patientIsoInCarmHome[0] = coordPtr[0];
+  patientIsoInCarmHome[1] = coordPtr[1];
+  patientIsoInCarmHome[2] = coordPtr[2];
   if (this->mrmlScene()->GetFirstNodeByName(vtkSlicerChannel26RoomRobotsTransformLogic::FIXEDISOCENTER_MARKUPS_FIDUCIAL_NODE_NAME))
   {
     vtkMRMLMarkupsFiducialNode* fixeIsocenterMarkupsNode = vtkMRMLMarkupsFiducialNode::SafeDownCast(
@@ -1654,7 +1756,8 @@ void qSlicerU70RoomGeoModuleWidget::onApplyTabletopClicked()
   if (robotsLogic->GetTransformForPointBetweenFrames(CoordSys::TableTop,
     CoordSys::CarmRobotBaseFixed, pointRAS, patientIsoInCarmHome))
   {
-    qDebug() << Q_FUNC_INFO << ": Patient isocenter in C-arm ROBROOT frame: " << patientIsoInCarmHome[0] << patientIsoInCarmHome[1] << patientIsoInCarmHome[2];
+    d->CoordinatesWidget_CarmHomePatientIsocenter->setCoordinates(patientIsoInCarmHome);
+//    qDebug() << Q_FUNC_INFO << ": Patient isocenter in C-arm ROBROOT frame: " << patientIsoInCarmHome[0] << patientIsoInCarmHome[1] << patientIsoInCarmHome[2];
   }
 
   {
