@@ -513,7 +513,9 @@ void vtkSlicerU70RoomGeoLogic::ProcessMRMLNodesEvents(vtkObject* caller, unsigne
         vtkErrorMacro("ProcessMRMLNodesEvents: Channel26Geometry node is invalid");
         continue;
       }
-      if (roomGeoNode->GetU70RoomGeo() == vtkMRMLU70RoomGeoNode::ROOM3)
+      if (roomGeoNode->GetU70RoomGeo() == vtkMRMLU70RoomGeoNode::ROOM3 ||
+        roomGeoNode->GetU70RoomGeo() == vtkMRMLU70RoomGeoNode::ROOM2 ||
+        roomGeoNode->GetU70RoomGeo() == vtkMRMLU70RoomGeoNode::ROOM1)
       {
         double robotAngles[6] = {};
         if (event == vtkMRMLSiemensPlcOpcUaNode::TableRobotAxisCoordsModified)
@@ -583,7 +585,7 @@ void vtkSlicerU70RoomGeoLogic::ProcessMRMLNodesEvents(vtkObject* caller, unsigne
 */
 ///      this->Channel26RoomRobotsLogic->UpdateTableTopPlaneNode(channel26Geometry);
 ///      this->Channel26RoomRobotsLogic->UpdateTableTopFiducialNode(channel26Geometry);
-/*
+
       double pos[3] = {};
       double res[3];
       pos[0] = 0.;
@@ -599,7 +601,7 @@ void vtkSlicerU70RoomGeoLogic::ProcessMRMLNodesEvents(vtkObject* caller, unsigne
       {
         vtkErrorMacro("ProcessMRMLNodesEvents: FixedReference->CarmRobotBaseFixed = [0., 0., 0.] " << res[0] << ' ' << res[1] << ' ' << res[2]);
       }
-*/
+
 /**
       {
         double pos[3] = { 1220., 0., 0. };

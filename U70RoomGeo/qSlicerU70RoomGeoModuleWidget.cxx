@@ -103,7 +103,7 @@ qSlicerU70RoomGeoModuleWidgetPrivate::qSlicerU70RoomGeoModuleWidgetPrivate(qSlic
   , ModuleWindowInitialized(false)
 {
   Q_Q(qSlicerU70RoomGeoModuleWidget);
-  this->TimerGeometryUpdater->setInterval(200);
+  this->TimerGeometryUpdater->setInterval(500);
   this->TimerGeometryUpdater->stop();
 }
 
@@ -1819,8 +1819,8 @@ void qSlicerU70RoomGeoModuleWidget::onResetTabletopClicked()
 
   d->getLayoutManager()->pauseRender();
 //  constexpr double r1TableRobotAngles[6] = { -18.238, -89.17, 108.768, -0.023, -109.602, 18.232 };
-  constexpr double r1TableRobotAngles[6] = { 49.574, -42.833, 58.799, -0.013, -105.948, -49.576 };
-  constexpr double r2CarmRobotAngles[6] = { 0., -90., 81.073, 90., 90., -171. };
+  constexpr double r1TableRobotAngles[6] = { -128.511, -112.891, 144.540, -0.04, -121.748, 246.374 };
+  constexpr double r2CarmRobotAngles[6] = { 93.506, -80.804, 56.533, -1.962, 49.174, 92.765 };
   {
     MRMLNodeModifyBlocker blocker(channel26GeometryNode);
     channel26GeometryNode->SetTableRobotAngles(r1TableRobotAngles);
@@ -1832,14 +1832,14 @@ void qSlicerU70RoomGeoModuleWidget::onResetTabletopClicked()
   if (channel26Logic && channel26GeometryNode)
   {
     using SysCoord = vtkSlicerChannel26RoomRobotsTransformLogic::CoordinateSystemIdentifier;
-///    channel26Logic->UpdateFrameToRasHierarchy(channel26GeometryNode, SysCoord::TableTop);
+//    channel26Logic->UpdateFrameToRasHierarchy(channel26GeometryNode, SysCoord::TableTop);
     channel26Logic->UpdateTransformsHierarchy(channel26GeometryNode, SysCoord::TableTop);
   }
   channel26GeometryNode->Modified();
 //  this->checkForCollisions();
   d->getLayoutManager()->resumeRender();
 //  d->ParameterNode->Modified();
-///  updateTabletopIsocenterPosition();
+  updateTabletopIsocenterPosition();
 ///  d->ParameterNode->Modified();
 ///  d->TimerGeometryUpdater->start();
 }

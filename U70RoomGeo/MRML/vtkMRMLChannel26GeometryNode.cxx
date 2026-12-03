@@ -199,7 +199,21 @@ void vtkMRMLChannel26GeometryNode::GetTableRobotAnglesModel(double a[6])
   a[2] = this->TableRobotAngles[2] - 90.;
   a[3] = this->TableRobotAngles[3];
   a[4] = this->TableRobotAngles[4] + 90.;
-  a[5] = this->TableRobotAngles[5] + 90.;
+  switch (this->U70RoomGeo)
+  {
+  case vtkMRMLChannel26GeometryNode::R1:
+    a[5] = this->TableRobotAngles[5] + 180.;
+    break;
+  case vtkMRMLChannel26GeometryNode::R2:
+    a[5] = this->TableRobotAngles[5] - 90. + 62.12;
+    break;
+  case vtkMRMLChannel26GeometryNode::R3:
+    a[5] = this->TableRobotAngles[5] + 90.;
+    break;
+  default:
+    a[5] = this->TableRobotAngles[5] + 90.;
+    break;
+  }
 }
 
 //----------------------------------------------------------------------------

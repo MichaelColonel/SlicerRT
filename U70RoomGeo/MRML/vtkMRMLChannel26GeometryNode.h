@@ -139,13 +139,19 @@ protected:
   /// Setup table top robot angles
 ///  double TableRobotAngles[6] = { -150.58, -137.74, 87.92, -3.78, -92.17, -175.87 };
 ///  double TableRobotAngles[6] = { 0., 0., 0., 0., 0., 90. };
-  double TableRobotAngles[6] = { 49.574, -42.833, 58.799, -0.013, -105.948, -49.576 };
-  double TableRobotPatientImmobilisationAngles[6] = { 49.574, -42.833, 58.799, -0.013, -105.948, -49.576 };
+//  double TableRobotAngles[6] = { 49.574, -42.833, 58.799, -0.013, -105.948, -49.576 }; // ROOM3
+  double TableRobotAngles[6] = { -15.55, -46.112, 63.915, -179.528, 109.128, 195.979 }; // ROOM1
+//  double TableRobotAngles[6] = { -128.511, -112.891, 144.540, -0.04, -121.748, 246.374 }; // ROOM2
+//  double TableRobotPatientImmobilisationAngles[6] = { 49.574, -42.833, 58.799, -0.013, -105.948, -49.576 }; // ROOM3
+  double TableRobotPatientImmobilisationAngles[6] = { -15.55, -46.112, 63.915, -179.528, 109.128, 195.97 }; // ROOM1
+//  double TableRobotPatientImmobilisationAngles[6] = { -128.511, -112.891, 144.540, -0.04, -121.748, 246.374  }; // ROOM2
 
   /// Setup x-ray c-arm robot angles
 ///  double CarmRobotAngles[6] = { 178.77, -122.03, 142.06, 122.36, 33.38, -130.77 };
 ///  double CarmRobotAngles[6] = { 0., -90., 81.075, 90., 90., -171. };
-  double CarmRobotAngles[6] = { 0., -90., 81.073, 90., 90., -171. };
+//  double CarmRobotAngles[6] = { 0., -90., 81.073, 90., 90., -171. }; // ROOM3
+  double CarmRobotAngles[6] = { -100.784, -81.703, 45.561, 14.38, 66.392, -101.387 }; // ROOM1
+//  double CarmRobotAngles[6] = { 93.506, -80.804, 56.533, -1.962, 49.174, 92.765 }; // ROOM2
   /// table top plane correction angles (IEC Tabletop angles : Roll, Pitch, Yaw)
   double TabletopRollPitchYawAngles[3] = { 0., 0., 0. };
   /// Head first or feet first rotation

@@ -34,11 +34,11 @@ public:
   // Distance from the north (collimator) wall to the south (back) wall
 //  static constexpr double D_NORTH_SOUTH_WALL = 6745.;
   // Distance from the north (collimator) wall to C-arm x-ray robot base
-  static constexpr double D_NORTH_WALL_CARM_XRAY_ROBOT_BASE = 1500.;
+  static constexpr double D_NORTH_WALL_CARM_XRAY_ROBOT_BASE = 1500. - 25.44;
   // Distance from the west (left) wall to C-arm x-ray robot base
-  static constexpr double D_WEST_WALL_CARM_XRAY_ROBOT_BASE = 4335.;
+  static constexpr double D_WEST_WALL_CARM_XRAY_ROBOT_BASE = 4335. - 25.69;
   // Distance from the north (collimator) wall to table top robot base
-  static constexpr double D_NORTH_WALL_TABLE_TOP_ROBOT_BASE = 4300.;
+  static constexpr double D_NORTH_WALL_TABLE_TOP_ROBOT_BASE = 4300.;//4325.44;//4300.;
   // Distance from the west (left) wall to table top robot base
   static constexpr double D_WEST_WALL_TABLE_TOP_ROBOT_BASE = 2080.;
 
@@ -49,9 +49,9 @@ public:
   // Distance from basement (physical floor) to isocenter
   static constexpr double D_BASEMENT_ISOCENTER = 2150.;
   // Distance from basement (physical floor) to fake floor
-  static constexpr double D_BASEMENT_FAKE_FLOOR = 1000.;
+  static constexpr double D_BASEMENT_FAKE_FLOOR = 828.004;//1000.;
   // Distance from basement (physical floor) to C-Arm robot base
-  static constexpr double D_BASEMENT_CARM_ROBOT_BASE = 1000.;
+  static constexpr double D_BASEMENT_CARM_ROBOT_BASE = 828.004;//1000.;
 };
 
 #endif
