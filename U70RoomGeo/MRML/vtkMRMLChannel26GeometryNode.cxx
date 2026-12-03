@@ -53,7 +53,7 @@ void vtkMRMLChannel26GeometryNode::WriteXML(ostream& of, int nIndent)
 
   vtkMRMLWriteXMLVectorMacro(carmRobotAngles, CarmRobotAngles, double, 6);
   vtkMRMLWriteXMLVectorMacro(tableRobotAngles, TableRobotAngles, double, 6);
-  vtkMRMLWriteXMLVectorMacro(tableRobotPatientImmobilisationAngles, TableRobotPatientImmobilisationAngles, double, 6);
+  vtkMRMLWriteXMLVectorMacro(tableRobotPatientImmobilizationAngles, TableRobotPatientImmobilizationAngles, double, 6);
   vtkMRMLWriteXMLVectorMacro(tableBaseFixedToFixedReferenceTranslation, TableBaseFixedToFixedReferenceTranslation, double, 3);
   vtkMRMLWriteXMLVectorMacro(carmBaseFixedToTableTopBaseFixedOffset, CarmBaseFixedToTableBaseFixedOffset, double, 3);
   vtkMRMLWriteXMLVectorMacro(patientToTableTopTranslation, PatientToTableTopTranslation, double, 3);
@@ -75,7 +75,7 @@ void vtkMRMLChannel26GeometryNode::ReadXMLAttributes(const char** atts)
 
   vtkMRMLReadXMLVectorMacro(carmRobotAngles, CarmRobotAngles, double, 6);
   vtkMRMLReadXMLVectorMacro(tableRobotAngles, TableRobotAngles, double, 6);
-  vtkMRMLReadXMLVectorMacro(tableRobotPatientImmobilisationAngles, TableRobotPatientImmobilisationAngles, double, 6);
+  vtkMRMLReadXMLVectorMacro(tableRobotPatientImmobilizationAngles, TableRobotPatientImmobilizationAngles, double, 6);
   vtkMRMLReadXMLVectorMacro(tableBaseFixedToFixedReferenceTranslation, TableBaseFixedToFixedReferenceTranslation, double, 3);
   vtkMRMLReadXMLVectorMacro(carmBaseFixedToTableBaseFixedOffset, CarmBaseFixedToTableBaseFixedOffset, double, 3);
   vtkMRMLReadXMLVectorMacro(patientToTableTopTranslation, PatientToTableTopTranslation, double, 3);
@@ -111,7 +111,7 @@ void vtkMRMLChannel26GeometryNode::Copy(vtkMRMLNode *anode)
 
   vtkMRMLCopyVectorMacro(CarmRobotAngles, double, 6);
   vtkMRMLCopyVectorMacro(TableRobotAngles, double, 6);
-  vtkMRMLCopyVectorMacro(TableRobotPatientImmobilisationAngles, double, 6);
+  vtkMRMLCopyVectorMacro(TableRobotPatientImmobilizationAngles, double, 6);
   vtkMRMLCopyVectorMacro(TableBaseFixedToFixedReferenceTranslation, double, 6);
   vtkMRMLCopyVectorMacro(CarmBaseFixedToTableBaseFixedOffset, double, 6);
   vtkMRMLCopyVectorMacro(PatientToTableTopTranslation, double, 3);
@@ -142,7 +142,7 @@ void vtkMRMLChannel26GeometryNode::CopyContent(vtkMRMLNode *anode, bool deepCopy
 
   vtkMRMLCopyVectorMacro(CarmRobotAngles, double, 6);
   vtkMRMLCopyVectorMacro(TableRobotAngles, double, 6);
-  vtkMRMLCopyVectorMacro(TableRobotPatientImmobilisationAngles, double, 6);
+  vtkMRMLCopyVectorMacro(TableRobotPatientImmobilizationAngles, double, 6);
   vtkMRMLCopyVectorMacro(TableBaseFixedToFixedReferenceTranslation, double, 6);
   vtkMRMLCopyVectorMacro(CarmBaseFixedToTableBaseFixedOffset, double, 6);
   vtkMRMLCopyVectorMacro(PatientToTableTopTranslation, double, 3);
@@ -163,7 +163,7 @@ void vtkMRMLChannel26GeometryNode::PrintSelf(ostream& os, vtkIndent indent)
 
   vtkMRMLPrintVectorMacro(CarmRobotAngles, double, 6);
   vtkMRMLPrintVectorMacro(TableRobotAngles, double, 6);
-  vtkMRMLPrintVectorMacro(TableRobotPatientImmobilisationAngles, double, 6);
+  vtkMRMLPrintVectorMacro(TableRobotPatientImmobilizationAngles, double, 6);
   vtkMRMLPrintVectorMacro(TableBaseFixedToFixedReferenceTranslation, double, 6);
   vtkMRMLPrintVectorMacro(CarmBaseFixedToTableBaseFixedOffset, double, 6);
   vtkMRMLPrintVectorMacro(PatientToTableTopTranslation, double, 3);
@@ -214,6 +214,27 @@ void vtkMRMLChannel26GeometryNode::GetTableRobotAnglesModel(double a[6])
     a[5] = this->TableRobotAngles[5] + 90.;
     break;
   }
+}
+
+//----------------------------------------------------------------------------
+const double* vtkMRMLChannel26GeometryNode::GetTabletopRobotPatientImmobilizationAngles() const
+{
+  switch (this->U70RoomGeo)
+  {
+  case vtkMRMLChannel26GeometryNode::R1:
+    return this->TableRobotPatientImmobilizationAnglesRoom1;
+    break;
+  case vtkMRMLChannel26GeometryNode::R2:
+    return this->TableRobotPatientImmobilizationAnglesRoom2;
+    break;
+  case vtkMRMLChannel26GeometryNode::R3:
+    return this->TableRobotPatientImmobilizationAnglesRoom3;
+    break;
+  default:
+    return nullptr;
+    break;
+  }
+  return nullptr;
 }
 
 //----------------------------------------------------------------------------

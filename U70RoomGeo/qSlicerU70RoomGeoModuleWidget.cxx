@@ -1737,11 +1737,13 @@ void qSlicerU70RoomGeoModuleWidget::onApplyTabletopClicked()
   }
 
   double r1Angles[6] = {};
-  double r1PatientImmobilisationAngles[6] = {};
+//  double r1PatientImmobilisationAngles[6] = {};
   double r2Angles[6] = {};
 
   channel26GeometryNode->GetTableRobotAngles(r1Angles);
-  channel26GeometryNode->GetTableRobotPatientImmobilisationAngles(r1PatientImmobilisationAngles);
+  const double* r1PatientImmobilisationAngles = nullptr;
+  r1PatientImmobilisationAngles = channel26GeometryNode->GetTabletopRobotPatientImmobilizationAngles();
+//  channel26GeometryNode->GetTableRobotPatientImmobilizationAngles(r1PatientImmobilisationAngles);
   channel26GeometryNode->GetCarmRobotAngles(r2Angles);
 
   using CoordSys = vtkSlicerChannel26RoomRobotsTransformLogic::CoordinateSystemIdentifier;

@@ -35,9 +35,9 @@ class VTK_SLICER_U70ROOMGEO_MODULE_MRML_EXPORT vtkMRMLChannel26GeometryNode : pu
 {
 public:
   enum U70RoomGeoType : int {
-    R1 = 1, // ROOM1
-    R2 = 2, // ROOM2
-    R3 = 3, // ROOM3
+    R1 = 1, // ROOM1 (Exposure Station-2 IRL)
+    R2 = 2, // ROOM2 (Exposure Station-1 IRL)
+    R3 = 3, // ROOM3 (Exposure Station-3 IRL)
     U70RoomGeoType_Last
   };
   static vtkMRMLChannel26GeometryNode *New();
@@ -82,8 +82,8 @@ public:
   vtkSetVector6Macro(TableRobotAngles, double);
   void GetTableRobotAnglesModel(double[6]);
 
-  vtkGetVector6Macro(TableRobotPatientImmobilisationAngles, double);
-  vtkSetVector6Macro(TableRobotPatientImmobilisationAngles, double);
+  vtkGetVector6Macro(TableRobotPatientImmobilizationAngles, double);
+  vtkSetVector6Macro(TableRobotPatientImmobilizationAngles, double);
 
   vtkGetVector6Macro(CarmRobotAngles, double);
   vtkSetVector6Macro(CarmRobotAngles, double);
@@ -91,13 +91,6 @@ public:
 
   vtkGetVector3Macro(TabletopRollPitchYawAngles, double);
   vtkSetVector3Macro(TabletopRollPitchYawAngles, double);
-
-  void SetTabletopRollAngle(double);
-  double GetTabletopRollAngle();
-  void SetTabletopPitchAngle(double);
-  double GetTabletopPitchAngle();
-  void SetTabletopYawAngle(double);
-  double GetTabletopYawAngle();
 
   vtkGetMacro(PatientHeadFeetRotation, bool);
   vtkSetMacro(PatientHeadFeetRotation, bool);
@@ -108,6 +101,15 @@ public:
   vtkGetMacro(U70RoomGeo, U70RoomGeoType);
   vtkSetMacro(U70RoomGeo, U70RoomGeoType);
   void SetU70RoomGeo(int id);
+
+  void SetTabletopRollAngle(double);
+  double GetTabletopRollAngle();
+  void SetTabletopPitchAngle(double);
+  double GetTabletopPitchAngle();
+  void SetTabletopYawAngle(double);
+  double GetTabletopYawAngle();
+
+  const double* GetTabletopRobotPatientImmobilizationAngles() const;
 
 protected:
   vtkMRMLChannel26GeometryNode();
@@ -138,13 +140,21 @@ protected:
 //    Room3CoordPos::D_EAST_WALL_CARM_XRAY_ROBOT_BASE - Room3CoordPos::D_EAST_WALL_TABLE_TOP_ROBOT_BASE };
   /// Setup table top robot angles
 ///  double TableRobotAngles[6] = { -150.58, -137.74, 87.92, -3.78, -92.17, -175.87 };
-///  double TableRobotAngles[6] = { 0., 0., 0., 0., 0., 90. };
-//  double TableRobotAngles[6] = { 49.574, -42.833, 58.799, -0.013, -105.948, -49.576 }; // ROOM3
-  double TableRobotAngles[6] = { -15.55, -46.112, 63.915, -179.528, 109.128, 195.979 }; // ROOM1
-//  double TableRobotAngles[6] = { -128.511, -112.891, 144.540, -0.04, -121.748, 246.374 }; // ROOM2
-//  double TableRobotPatientImmobilisationAngles[6] = { 49.574, -42.833, 58.799, -0.013, -105.948, -49.576 }; // ROOM3
-  double TableRobotPatientImmobilisationAngles[6] = { -15.55, -46.112, 63.915, -179.528, 109.128, 195.97 }; // ROOM1
-//  double TableRobotPatientImmobilisationAngles[6] = { -128.511, -112.891, 144.540, -0.04, -121.748, 246.374  }; // ROOM2
+
+  double TableRobotAngles[6] = { 0., 0., 0., 0., 0., 90. };
+  static constexpr double TableRobotAnglesRoom1[6] = { -15.55, -46.112, 63.915, -179.528, 109.128, 195.979 }; // ROOM1
+  static constexpr double TableRobotAnglesRoom2[6] = { -128.511, -112.891, 144.540, -0.04, -121.748, 246.374 }; // ROOM2
+  static constexpr double TableRobotAnglesRoom3[6] = { 49.574, -42.833, 58.799, -0.013, -105.948, -49.576 }; // ROOM3
+
+  double TableRobotPatientImmobilizationAngles[6] = { 49.574, -42.833, 58.799, -0.013, -105.948, -49.576 };
+
+  static constexpr double TableRobotPatientImmobilizationAnglesRoom1[6] = { -15.55, -46.112, 63.915, -179.528, 109.128, 195.97 }; // ROOM1
+  static constexpr double TableRobotPatientImmobilizationAnglesRoom2[6] = { -128.511, -112.891, 144.540, -0.04, -121.748, 246.374  }; // ROOM2
+  static constexpr double TableRobotPatientImmobilizationAnglesRoom3[6] = { 49.574, -42.833, 58.799, -0.013, -105.948, -49.576 }; // ROOM3
+
+  static constexpr double RobRootAngleARoom3 = 0.;
+  static constexpr double RobRootAngleARoom2 = -90.;
+  static constexpr double RobRootAngleARoom1 = -62.12;
 
   /// Setup x-ray c-arm robot angles
 ///  double CarmRobotAngles[6] = { 178.77, -122.03, 142.06, 122.36, 33.38, -130.77 };
