@@ -26,8 +26,8 @@
 #include <vtkNew.h>
 #include <vtkObjectFactory.h>
 
-// STD includes
-#include <cassert>
+// U70RoomOpcUa includes
+#include <vtkSlicerU70RoomOpcUaLogic.h>
 
 //----------------------------------------------------------------------------
 vtkStandardNewMacro(vtkSlicerU70ProcedureWorkflowLogic);
@@ -57,17 +57,39 @@ void vtkSlicerU70ProcedureWorkflowLogic::SetMRMLSceneInternal(vtkMRMLScene* newS
 //-----------------------------------------------------------------------------
 void vtkSlicerU70ProcedureWorkflowLogic::RegisterNodes()
 {
-  assert(this->GetMRMLScene() != 0);
+  if (!this->GetMRMLScene())
+  {
+    return;
+  }
 }
 
 //---------------------------------------------------------------------------
 void vtkSlicerU70ProcedureWorkflowLogic::UpdateFromMRMLScene()
 {
-  assert(this->GetMRMLScene() != 0);
+  if (!this->GetMRMLScene())
+  {
+    return;
+  }
 }
 
 //---------------------------------------------------------------------------
-void vtkSlicerU70ProcedureWorkflowLogic::OnMRMLSceneNodeAdded(vtkMRMLNode* vtkNotUsed(node)) {}
+void vtkSlicerU70ProcedureWorkflowLogic::OnMRMLSceneNodeAdded(vtkMRMLNode* vtkNotUsed(node))
+{
+}
 
 //---------------------------------------------------------------------------
-void vtkSlicerU70ProcedureWorkflowLogic::OnMRMLSceneNodeRemoved(vtkMRMLNode* vtkNotUsed(node)) {}
+void vtkSlicerU70ProcedureWorkflowLogic::OnMRMLSceneNodeRemoved(vtkMRMLNode* vtkNotUsed(node))
+{
+}
+
+//------------------------------------------------------------------------------
+void vtkSlicerU70ProcedureWorkflowLogic::SetOpcUaLogic(vtkSlicerU70RoomOpcUaLogic* opcUaLogic)
+{
+  this->OpcUaLogic = opcUaLogic;
+}
+
+//------------------------------------------------------------------------------
+vtkSlicerU70RoomOpcUaLogic* vtkSlicerU70ProcedureWorkflowLogic::GetOpcUaLogic() const
+{
+  return this->OpcUaLogic;
+}

@@ -33,12 +33,19 @@
 
 #include "vtkSlicerU70ProcedureWorkflowModuleLogicExport.h"
 
+class vtkSlicerU70RoomOpcUaLogic;
+
 class VTK_SLICER_U70PROCEDUREWORKFLOW_MODULE_LOGIC_EXPORT vtkSlicerU70ProcedureWorkflowLogic : public vtkSlicerModuleLogic
 {
 public:
   static vtkSlicerU70ProcedureWorkflowLogic* New();
   vtkTypeMacro(vtkSlicerU70ProcedureWorkflowLogic, vtkSlicerModuleLogic);
   void PrintSelf(ostream& os, vtkIndent indent) override;
+
+  /// Set U70RoomOpcUa module logic
+  void SetOpcUaLogic(vtkSlicerU70RoomOpcUaLogic* OpcUaLogic);
+  /// Get U70RoomOpcUa module logic
+  vtkSlicerU70RoomOpcUaLogic* GetOpcUaLogic() const;
 
 protected:
   vtkSlicerU70ProcedureWorkflowLogic();

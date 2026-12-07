@@ -89,6 +89,9 @@ public:
   vtkSetVector6Macro(CarmRobotAngles, double);
   void GetCarmRobotAnglesModel(double[6]);
 
+  vtkGetVector6Macro(CarmRobotAnglesSafePositionAngles, double);
+  vtkSetVector6Macro(CarmRobotAnglesSafePositionAngles, double);
+
   vtkGetVector3Macro(TabletopRollPitchYawAngles, double);
   vtkSetVector3Macro(TabletopRollPitchYawAngles, double);
 
@@ -110,14 +113,13 @@ public:
   double GetTabletopYawAngle();
 
   const double* GetTabletopRobotPatientImmobilizationAngles() const;
+  const double* GetCarmRobotSafePositionAngles() const;
 
 protected:
   vtkMRMLChannel26GeometryNode();
   virtual ~vtkMRMLChannel26GeometryNode();
   vtkMRMLChannel26GeometryNode(const vtkMRMLChannel26GeometryNode&);
   void operator=(const vtkMRMLChannel26GeometryNode&);
-
-//  using Room3CoordPos = vtkSlicerChannel26Room3RobotsGeometryCommon;
 
   static const char* GetU70RoomGeoAsString(int id);
   static int GetU70RoomGeoFromString(const char* name);
@@ -126,25 +128,16 @@ protected:
   double PatientToTableTopTranslation[3] = { 0., 0., 0. };
   /// Translate TableRobotBaseFixed begin from FixedReference origin
   double TableBaseFixedToFixedReferenceTranslation[3] = {};
-//    Room3CoordPos::D_NORTH_WALL_ISOCENTER - Room3CoordPos::D_NORTH_WALL_TABLE_TOP_ROBOT_BASE,
-//    Room3CoordPos::D_EAST_WALL_ISOCENTER - Room3CoordPos::D_EAST_WALL_TABLE_TOP_ROBOT_BASE,
-//    -1. * Room3CoordPos::D_BASEMENT_ISOCENTER };
   /// Translate C-Arm BaseFixed to Table BaseFixed offset (robots)
-  /// X offset = CarmBaseFixed - TableBaseFixed (along X-axis) (minus beam axis)
-  /// Y offset = CarmBaseFixed basement height (along Z-axis)
-  /// Z offset = CarmBaseFixed + TableBaseFixed (along Y-axis)
   double CarmBaseFixedToTableBaseFixedOffset[3] = {};
 
-//    Room3CoordPos::D_NORTH_WALL_TABLE_TOP_ROBOT_BASE - Room3CoordPos::D_NORTH_WALL_CARM_XRAY_ROBOT_BASE,
-//    Room3CoordPos::D_BASEMENT_CARM_ROBOT_BASE,
-//    Room3CoordPos::D_EAST_WALL_CARM_XRAY_ROBOT_BASE - Room3CoordPos::D_EAST_WALL_TABLE_TOP_ROBOT_BASE };
   /// Setup table top robot angles
 ///  double TableRobotAngles[6] = { -150.58, -137.74, 87.92, -3.78, -92.17, -175.87 };
 
-  double TableRobotAngles[6] = { 0., 0., 0., 0., 0., 90. };
-  static constexpr double TableRobotAnglesRoom1[6] = { -15.55, -46.112, 63.915, -179.528, 109.128, 195.979 }; // ROOM1
-  static constexpr double TableRobotAnglesRoom2[6] = { -128.511, -112.891, 144.540, -0.04, -121.748, 246.374 }; // ROOM2
-  static constexpr double TableRobotAnglesRoom3[6] = { 49.574, -42.833, 58.799, -0.013, -105.948, -49.576 }; // ROOM3
+  double TableRobotAngles[6] = { 0., 0., 0., 0., 0., 90. }; // current position
+//  static constexpr double TableRobotAnglesRoom1[6] = { -15.55, -46.112, 63.915, -179.528, 109.128, 195.979 }; // ROOM1
+//  static constexpr double TableRobotAnglesRoom2[6] = { -128.511, -112.891, 144.540, -0.04, -121.748, 246.374 }; // ROOM2
+//  static constexpr double TableRobotAnglesRoom3[6] = { 49.574, -42.833, 58.799, -0.013, -105.948, -49.576 }; // ROOM3
 
   double TableRobotPatientImmobilizationAngles[6] = { 49.574, -42.833, 58.799, -0.013, -105.948, -49.576 };
 
@@ -152,16 +145,19 @@ protected:
   static constexpr double TableRobotPatientImmobilizationAnglesRoom2[6] = { -128.511, -112.891, 144.540, -0.04, -121.748, 246.374  }; // ROOM2
   static constexpr double TableRobotPatientImmobilizationAnglesRoom3[6] = { 49.574, -42.833, 58.799, -0.013, -105.948, -49.576 }; // ROOM3
 
-  static constexpr double RobRootAngleARoom3 = 0.;
-  static constexpr double RobRootAngleARoom2 = -90.;
   static constexpr double RobRootAngleARoom1 = -62.12;
+  static constexpr double RobRootAngleARoom2 = -90.;
+  static constexpr double RobRootAngleARoom3 = 0.;
 
   /// Setup x-ray c-arm robot angles
 ///  double CarmRobotAngles[6] = { 178.77, -122.03, 142.06, 122.36, 33.38, -130.77 };
-///  double CarmRobotAngles[6] = { 0., -90., 81.075, 90., 90., -171. };
-//  double CarmRobotAngles[6] = { 0., -90., 81.073, 90., 90., -171. }; // ROOM3
-  double CarmRobotAngles[6] = { -100.784, -81.703, 45.561, 14.38, 66.392, -101.387 }; // ROOM1
-//  double CarmRobotAngles[6] = { 93.506, -80.804, 56.533, -1.962, 49.174, 92.765 }; // ROOM2
+  double CarmRobotAngles[6] = { 0., 0., 0., 0., 0., 90. }; // current position
+  double CarmRobotAnglesSafePositionAngles[6] = { 0., -90., 81.073, 90., 90., -171. };
+
+  static constexpr double CarmRobotSafePositionAnglesRoom1[6] = { -100.784, -81.703, 45.561, 14.38, 66.392, -101.387 }; // ROOM1
+  static constexpr double CarmRobotSafePositionAnglesRoom2[6] = { 93.506, -80.804, 56.533, -1.962, 49.174, 92.765 }; // ROOM2
+  static constexpr double CarmRobotSafePositionAnglesRoom3[6] = { 0., -90., 81.073, 90., 90., -171. }; // ROOM3
+
   /// table top plane correction angles (IEC Tabletop angles : Roll, Pitch, Yaw)
   double TabletopRollPitchYawAngles[3] = { 0., 0., 0. };
   /// Head first or feet first rotation

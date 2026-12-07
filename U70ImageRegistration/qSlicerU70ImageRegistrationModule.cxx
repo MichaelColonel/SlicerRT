@@ -93,7 +93,7 @@ QStringList qSlicerU70ImageRegistrationModule::categories() const
 //-----------------------------------------------------------------------------
 QStringList qSlicerU70ImageRegistrationModule::dependencies() const
 {
-  return QStringList() << "U70RoomOpcUa";
+  return QStringList() << tr("U70RoomOpcUa");
 }
 
 //-----------------------------------------------------------------------------

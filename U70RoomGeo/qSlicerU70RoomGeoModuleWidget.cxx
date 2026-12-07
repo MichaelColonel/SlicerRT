@@ -580,6 +580,16 @@ void qSlicerU70RoomGeoModuleWidget::onLoadTreatmentRoomButtonClicked()
   {
     d->getLayoutManager()->pauseRender();
     channel26Logic->ResetToInitialPositions();
+
+    const double* r1PatientImmobilisationAngles = nullptr;
+    r1PatientImmobilisationAngles = channel26GeometryNode->GetTabletopRobotPatientImmobilizationAngles();
+    const double* r2CarmSafePositionAngles = nullptr;
+    r2CarmSafePositionAngles = channel26GeometryNode->GetCarmRobotSafePositionAngles();
+    {
+      MRMLNodeModifyBlocker blocker(channel26GeometryNode);
+      channel26GeometryNode->SetTableRobotAngles(r1PatientImmobilisationAngles);
+      channel26GeometryNode->SetCarmRobotAngles(r2CarmSafePositionAngles);
+    }
     channel26Logic->UpdateTransformsHierarchy(channel26GeometryNode, SysCoord::Patient);
 
     /// Setup Markups fixed beam axis and fixed isocenter
@@ -1737,19 +1747,21 @@ void qSlicerU70RoomGeoModuleWidget::onApplyTabletopClicked()
   }
 
   double r1Angles[6] = {};
-//  double r1PatientImmobilisationAngles[6] = {};
   double r2Angles[6] = {};
 
-  channel26GeometryNode->GetTableRobotAngles(r1Angles);
   const double* r1PatientImmobilisationAngles = nullptr;
   r1PatientImmobilisationAngles = channel26GeometryNode->GetTabletopRobotPatientImmobilizationAngles();
-//  channel26GeometryNode->GetTableRobotPatientImmobilizationAngles(r1PatientImmobilisationAngles);
+  const double* r2CarmSafePositionAngles = nullptr;
+  r2CarmSafePositionAngles = channel26GeometryNode->GetCarmRobotSafePositionAngles();
+
+  channel26GeometryNode->GetTableRobotAngles(r1Angles);
   channel26GeometryNode->GetCarmRobotAngles(r2Angles);
 
   using CoordSys = vtkSlicerChannel26RoomRobotsTransformLogic::CoordinateSystemIdentifier;
   {
     MRMLNodeModifyBlocker blocker(channel26GeometryNode);
     channel26GeometryNode->SetTableRobotAngles(r1PatientImmobilisationAngles);
+    channel26GeometryNode->SetCarmRobotAngles(r2CarmSafePositionAngles);
   }
   robotsLogic->UpdateTransformsHierarchy(channel26GeometryNode, CoordSys::TableTop);
 
@@ -1821,8 +1833,13 @@ void qSlicerU70RoomGeoModuleWidget::onResetTabletopClicked()
 
   d->getLayoutManager()->pauseRender();
 //  constexpr double r1TableRobotAngles[6] = { -18.238, -89.17, 108.768, -0.023, -109.602, 18.232 };
-  constexpr double r1TableRobotAngles[6] = { -128.511, -112.891, 144.540, -0.04, -121.748, 246.374 };
-  constexpr double r2CarmRobotAngles[6] = { 93.506, -80.804, 56.533, -1.962, 49.174, 92.765 };
+//  constexpr double r1TableRobotAngles[6] = { -128.511, -112.891, 144.540, -0.04, -121.748, 246.374 };
+//  constexpr double r2CarmRobotAngles[6] = { 93.506, -80.804, 56.533, -1.962, 49.174, 92.765 };
+  double r1TableRobotAngles[6] = {};
+  double r2CarmRobotAngles[6] = {};
+
+  channel26GeometryNode->GetTableRobotPatientImmobilizationAngles(r1TableRobotAngles);
+  channel26GeometryNode->GetCarmRobotAnglesSafePositionAngles(r2CarmRobotAngles);
   {
     MRMLNodeModifyBlocker blocker(channel26GeometryNode);
     channel26GeometryNode->SetTableRobotAngles(r1TableRobotAngles);

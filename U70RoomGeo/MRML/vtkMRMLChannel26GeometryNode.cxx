@@ -52,6 +52,7 @@ void vtkMRMLChannel26GeometryNode::WriteXML(ostream& of, int nIndent)
   vtkMRMLWriteXMLBeginMacro(of);
 
   vtkMRMLWriteXMLVectorMacro(carmRobotAngles, CarmRobotAngles, double, 6);
+  vtkMRMLWriteXMLVectorMacro(carmRobotAnglesSafePositionAngles, CarmRobotAnglesSafePositionAngles, double, 6);
   vtkMRMLWriteXMLVectorMacro(tableRobotAngles, TableRobotAngles, double, 6);
   vtkMRMLWriteXMLVectorMacro(tableRobotPatientImmobilizationAngles, TableRobotPatientImmobilizationAngles, double, 6);
   vtkMRMLWriteXMLVectorMacro(tableBaseFixedToFixedReferenceTranslation, TableBaseFixedToFixedReferenceTranslation, double, 3);
@@ -74,6 +75,7 @@ void vtkMRMLChannel26GeometryNode::ReadXMLAttributes(const char** atts)
   vtkMRMLReadXMLBeginMacro(atts);
 
   vtkMRMLReadXMLVectorMacro(carmRobotAngles, CarmRobotAngles, double, 6);
+  vtkMRMLReadXMLVectorMacro(carmRobotAnglesSafePositionAngles, CarmRobotAnglesSafePositionAngles, double, 6);
   vtkMRMLReadXMLVectorMacro(tableRobotAngles, TableRobotAngles, double, 6);
   vtkMRMLReadXMLVectorMacro(tableRobotPatientImmobilizationAngles, TableRobotPatientImmobilizationAngles, double, 6);
   vtkMRMLReadXMLVectorMacro(tableBaseFixedToFixedReferenceTranslation, TableBaseFixedToFixedReferenceTranslation, double, 3);
@@ -110,6 +112,7 @@ void vtkMRMLChannel26GeometryNode::Copy(vtkMRMLNode *anode)
   vtkMRMLCopyBeginMacro(node);
 
   vtkMRMLCopyVectorMacro(CarmRobotAngles, double, 6);
+  vtkMRMLCopyVectorMacro(CarmRobotAnglesSafePositionAngles, double, 6);
   vtkMRMLCopyVectorMacro(TableRobotAngles, double, 6);
   vtkMRMLCopyVectorMacro(TableRobotPatientImmobilizationAngles, double, 6);
   vtkMRMLCopyVectorMacro(TableBaseFixedToFixedReferenceTranslation, double, 6);
@@ -141,6 +144,7 @@ void vtkMRMLChannel26GeometryNode::CopyContent(vtkMRMLNode *anode, bool deepCopy
   vtkMRMLCopyBeginMacro(node);
 
   vtkMRMLCopyVectorMacro(CarmRobotAngles, double, 6);
+  vtkMRMLCopyVectorMacro(CarmRobotAnglesSafePositionAngles, double, 6);
   vtkMRMLCopyVectorMacro(TableRobotAngles, double, 6);
   vtkMRMLCopyVectorMacro(TableRobotPatientImmobilizationAngles, double, 6);
   vtkMRMLCopyVectorMacro(TableBaseFixedToFixedReferenceTranslation, double, 6);
@@ -162,6 +166,7 @@ void vtkMRMLChannel26GeometryNode::PrintSelf(ostream& os, vtkIndent indent)
   vtkMRMLPrintBeginMacro(os, indent);
 
   vtkMRMLPrintVectorMacro(CarmRobotAngles, double, 6);
+  vtkMRMLPrintVectorMacro(CarmRobotAnglesSafePositionAngles, double, 6);
   vtkMRMLPrintVectorMacro(TableRobotAngles, double, 6);
   vtkMRMLPrintVectorMacro(TableRobotPatientImmobilizationAngles, double, 6);
   vtkMRMLPrintVectorMacro(TableBaseFixedToFixedReferenceTranslation, double, 6);
@@ -229,6 +234,27 @@ const double* vtkMRMLChannel26GeometryNode::GetTabletopRobotPatientImmobilizatio
     break;
   case vtkMRMLChannel26GeometryNode::R3:
     return this->TableRobotPatientImmobilizationAnglesRoom3;
+    break;
+  default:
+    return nullptr;
+    break;
+  }
+  return nullptr;
+}
+
+//----------------------------------------------------------------------------
+const double* vtkMRMLChannel26GeometryNode::GetCarmRobotSafePositionAngles() const
+{
+  switch (this->U70RoomGeo)
+  {
+  case vtkMRMLChannel26GeometryNode::R1:
+    return this->CarmRobotSafePositionAnglesRoom1;
+    break;
+  case vtkMRMLChannel26GeometryNode::R2:
+    return this->CarmRobotSafePositionAnglesRoom2;
+    break;
+  case vtkMRMLChannel26GeometryNode::R3:
+    return this->CarmRobotSafePositionAnglesRoom3;
     break;
   default:
     return nullptr;

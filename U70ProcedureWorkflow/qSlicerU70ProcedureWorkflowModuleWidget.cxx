@@ -27,6 +27,17 @@ class qSlicerU70ProcedureWorkflowModuleWidgetPrivate : public Ui_qSlicerU70Proce
 {
 public:
   qSlicerU70ProcedureWorkflowModuleWidgetPrivate();
+
+  const char* OPCUA_WORKFLOW_LAYOUT_DESCRIPTION = \
+    "<layout type=\"horizontal\">" \
+    " <item>" \
+    "  <ModPosScada></ModPosScada>" \
+    " </item>" \
+    " <item>" \
+    "  <ModPosRobots></ModPosRobots>" \
+    " </item>" \
+    "</layout>";
+  const int OPCUA_WORKFLOW_LAYOUT_ID = 1055;
 };
 
 //-----------------------------------------------------------------------------

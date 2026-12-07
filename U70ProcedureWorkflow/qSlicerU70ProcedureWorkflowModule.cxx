@@ -22,6 +22,16 @@
 #include "qSlicerU70ProcedureWorkflowModule.h"
 #include "qSlicerU70ProcedureWorkflowModuleWidget.h"
 
+// SlicerQt includes
+#include <qSlicerCoreApplication.h>
+#include <qSlicerModuleManager.h>
+
+// U70RoomOpcUa includes
+#include <vtkSlicerU70RoomOpcUaLogic.h>
+
+// Qt includes
+#include <QDebug>
+
 //-----------------------------------------------------------------------------
 class qSlicerU70ProcedureWorkflowModulePrivate
 {
@@ -51,7 +61,7 @@ qSlicerU70ProcedureWorkflowModule::~qSlicerU70ProcedureWorkflowModule() {}
 //-----------------------------------------------------------------------------
 QString qSlicerU70ProcedureWorkflowModule::helpText() const
 {
-  return "This is a loadable module that can be bundled in an extension";
+  return tr("General workflow procedure for patient positioning.");
 }
 
 //-----------------------------------------------------------------------------
@@ -64,7 +74,7 @@ QString qSlicerU70ProcedureWorkflowModule::acknowledgementText() const
 QStringList qSlicerU70ProcedureWorkflowModule::contributors() const
 {
   QStringList moduleContributors;
-  moduleContributors << QString("John Doe (AnyWare Corp.)");
+  moduleContributors << tr("Mikhail Polkovnikov");
   return moduleContributors;
 }
 
@@ -77,19 +87,37 @@ QIcon qSlicerU70ProcedureWorkflowModule::icon() const
 //-----------------------------------------------------------------------------
 QStringList qSlicerU70ProcedureWorkflowModule::categories() const
 {
-  return QStringList() << "Examples";
+  return QStringList() << tr("Lutch U-70");
 }
 
 //-----------------------------------------------------------------------------
 QStringList qSlicerU70ProcedureWorkflowModule::dependencies() const
 {
-  return QStringList();
+  return QStringList() << tr("U70RoomOpcUa");
 }
 
 //-----------------------------------------------------------------------------
 void qSlicerU70ProcedureWorkflowModule::setup()
 {
   this->Superclass::setup();
+
+  vtkSlicerU70ImageRegistrationLogic* workflowLogic = vtkSlicerU70ImageRegistrationLogic::SafeDownCast(this->logic());
+
+  // Set planar image logic to the logic
+  qSlicerAbstractCoreModule* u70OpcUaModule = qSlicerCoreApplication::application()->moduleManager()->module("U70RoomOpcUa");
+  if (u70OpcUaModule && workflowLogic)
+  {
+    vtkSlicerU70RoomOpcUaLogic* u70OpcUaLogic = vtkSlicerU70RoomOpcUaLogic::SafeDownCast(u70OpcUaModule->logic());
+    if (u70OpcUaLogic)
+    {
+      workflowLogic->SetOpcUaLogic(u70OpcUaLogic);
+      qDebug() << Q_FUNC_INFO << tr(": U70RoomOpcUa module logic is OK");
+    }
+  }
+  else
+  {
+    qCritical() << Q_FUNC_INFO << tr(": U70RoomOpcUa module is not found");
+  }
 }
 
 //-----------------------------------------------------------------------------

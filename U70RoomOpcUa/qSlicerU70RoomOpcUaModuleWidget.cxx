@@ -82,7 +82,7 @@ public:
     "  <ScadaOpcUa></ScadaOpcUa>" \
     " </item>" \
     "</layout>";
-  const int SCADA_OPCUA_LAYOUT_ID = 5001;
+  const int SCADA_OPCUA_LAYOUT_ID = 1052;
 
   int PreviousLayoutId{ -1 };
   bool ModuleWindowInitialized{ false };

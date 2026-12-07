@@ -60,13 +60,19 @@ void vtkSlicerU70ImageRegistrationLogic::SetMRMLSceneInternal(vtkMRMLScene* newS
 //-----------------------------------------------------------------------------
 void vtkSlicerU70ImageRegistrationLogic::RegisterNodes()
 {
-  assert(this->GetMRMLScene() != 0);
+  if (!this->GetMRMLScene())
+  {
+    return;
+  }
 }
 
 //---------------------------------------------------------------------------
 void vtkSlicerU70ImageRegistrationLogic::UpdateFromMRMLScene()
 {
-  assert(this->GetMRMLScene() != 0);
+  if (!this->GetMRMLScene())
+  {
+    return;
+  }
 }
 
 //---------------------------------------------------------------------------
@@ -81,6 +87,7 @@ void vtkSlicerU70ImageRegistrationLogic::SetOpcUaLogic(vtkSlicerU70RoomOpcUaLogi
   this->OpcUaLogic = opcUaLogic;
 }
 
+//------------------------------------------------------------------------------
 vtkSlicerU70RoomOpcUaLogic* vtkSlicerU70ImageRegistrationLogic::GetOpcUaLogic() const
 {
   return this->OpcUaLogic;
