@@ -29,6 +29,9 @@
 // U70RoomOpcUa includes
 #include <vtkSlicerU70RoomOpcUaLogic.h>
 
+// VTK includes
+#include <vtkWeakPointer.h>
+
 // Qt includes
 #include <QDebug>
 
@@ -101,13 +104,13 @@ void qSlicerU70ProcedureWorkflowModule::setup()
 {
   this->Superclass::setup();
 
-  vtkSlicerU70ImageRegistrationLogic* workflowLogic = vtkSlicerU70ImageRegistrationLogic::SafeDownCast(this->logic());
+  vtkSlicerU70ProcedureWorkflowLogic* workflowLogic = vtkSlicerU70ProcedureWorkflowLogic::SafeDownCast(this->logic());
 
   // Set planar image logic to the logic
   qSlicerAbstractCoreModule* u70OpcUaModule = qSlicerCoreApplication::application()->moduleManager()->module("U70RoomOpcUa");
   if (u70OpcUaModule && workflowLogic)
   {
-    vtkSlicerU70RoomOpcUaLogic* u70OpcUaLogic = vtkSlicerU70RoomOpcUaLogic::SafeDownCast(u70OpcUaModule->logic());
+    vtkWeakPointer< vtkSlicerU70RoomOpcUaLogic > u70OpcUaLogic = vtkSlicerU70RoomOpcUaLogic::SafeDownCast(u70OpcUaModule->logic());
     if (u70OpcUaLogic)
     {
       workflowLogic->SetOpcUaLogic(u70OpcUaLogic);

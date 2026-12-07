@@ -83,13 +83,13 @@ void vtkSlicerU70ProcedureWorkflowLogic::OnMRMLSceneNodeRemoved(vtkMRMLNode* vtk
 }
 
 //------------------------------------------------------------------------------
-void vtkSlicerU70ProcedureWorkflowLogic::SetOpcUaLogic(vtkSlicerU70RoomOpcUaLogic* opcUaLogic)
+void vtkSlicerU70ProcedureWorkflowLogic::SetOpcUaLogic(const vtkWeakPointer< vtkSlicerU70RoomOpcUaLogic >& opcUaLogic)
 {
   this->OpcUaLogic = opcUaLogic;
 }
 
 //------------------------------------------------------------------------------
-vtkSlicerU70RoomOpcUaLogic* vtkSlicerU70ProcedureWorkflowLogic::GetOpcUaLogic() const
+vtkWeakPointer< vtkSlicerU70RoomOpcUaLogic > vtkSlicerU70ProcedureWorkflowLogic::GetOpcUaLogic() const
 {
   return this->OpcUaLogic;
 }

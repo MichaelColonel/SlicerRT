@@ -145,6 +145,8 @@ if (SLICERRT_ENABLE_EXPERIMENTAL_MODULES)
   add_subdirectory(U70RoomWorklist)
   add_subdirectory(U70ImageRegistration)
   add_subdirectory(U70RoomBeams)
+  add_subdirectory(U70ProcedureWorkflow)
+
 endif()
 
 if(BUILD_TESTING)

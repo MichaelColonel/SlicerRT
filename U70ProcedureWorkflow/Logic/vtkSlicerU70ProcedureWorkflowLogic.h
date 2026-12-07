@@ -26,10 +26,8 @@
 // Slicer includes
 #include "vtkSlicerModuleLogic.h"
 
-// MRML includes
-
-// STD includes
-#include <cstdlib>
+// VTK includes
+#include <vtkWeakPointer.h>
 
 #include "vtkSlicerU70ProcedureWorkflowModuleLogicExport.h"
 
@@ -43,9 +41,9 @@ public:
   void PrintSelf(ostream& os, vtkIndent indent) override;
 
   /// Set U70RoomOpcUa module logic
-  void SetOpcUaLogic(vtkSlicerU70RoomOpcUaLogic* OpcUaLogic);
+  void SetOpcUaLogic(const vtkWeakPointer< vtkSlicerU70RoomOpcUaLogic >& opcUaLogic);
   /// Get U70RoomOpcUa module logic
-  vtkSlicerU70RoomOpcUaLogic* GetOpcUaLogic() const;
+  vtkWeakPointer< vtkSlicerU70RoomOpcUaLogic > GetOpcUaLogic() const;
 
 protected:
   vtkSlicerU70ProcedureWorkflowLogic();
@@ -61,6 +59,9 @@ protected:
 private:
   vtkSlicerU70ProcedureWorkflowLogic(const vtkSlicerU70ProcedureWorkflowLogic&); // Not implemented
   void operator=(const vtkSlicerU70ProcedureWorkflowLogic&);            // Not implemented
+
+  /// U70RoomOpcUa SCADA logic instance
+  vtkWeakPointer< vtkSlicerU70RoomOpcUaLogic > OpcUaLogic;
 };
 
 #endif

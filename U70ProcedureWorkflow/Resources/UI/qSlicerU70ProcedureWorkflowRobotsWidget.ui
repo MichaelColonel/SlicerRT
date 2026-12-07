@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>qSlicerProcedureWorkflowRobotsWidget</class>
- <widget class="QWidget" name="qSlicerProcedureWorkflowRobotsWidget">
+ <class>qSlicerU70ProcedureWorkflowRobotsWidget</class>
+ <widget class="QWidget" name="qSlicerU70ProcedureWorkflowRobotsWidget">
   <property name="geometry">
    <rect>
     <x>0</x>

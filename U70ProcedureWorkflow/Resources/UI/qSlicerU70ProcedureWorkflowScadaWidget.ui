@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>qSlicerProcedureWorkflowScadaWidget</class>
- <widget class="QWidget" name="qSlicerProcedureWorkflowScadaWidget">
+ <class>qSlicerU70ProcedureWorkflowScadaWidget</class>
+ <widget class="QWidget" name="qSlicerU70ProcedureWorkflowScadaWidget">
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>500</width>
-    <height>688</height>
+    <width>295</width>
+    <height>499</height>
    </rect>
   </property>
   <property name="windowTitle">

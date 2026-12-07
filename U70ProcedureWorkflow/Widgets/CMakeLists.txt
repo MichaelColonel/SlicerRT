@@ -8,12 +8,17 @@ set(${KIT}_INCLUDE_DIRECTORIES
   )
 
 set(${KIT}_SRCS
-  qSlicer${MODULE_NAME}FooBarWidget.cxx
-  qSlicer${MODULE_NAME}FooBarWidget.h
+  qSlicer${MODULE_NAME}RobotsWidget.cxx
+  qSlicer${MODULE_NAME}RobotsWidget.h
+  qSlicer${MODULE_NAME}ScadaWidget.cxx
+  qSlicer${MODULE_NAME}ScadaWidget.h
+  ${vtkSlicerU70RoomOpcUaLogic_INCLUDE_DIRS}
   )
 
 set(${KIT}_UI_SRCS
-  ../Resources/UI/qSlicer${MODULE_NAME}FooBarWidget.ui
+#  ../Resources/UI/qSlicerU70PositioningInitialStepWidget.ui
+  ../Resources/UI/qSlicer${MODULE_NAME}RobotsWidget.ui
+  ../Resources/UI/qSlicer${MODULE_NAME}ScadaWidget.ui
   )
 
 set(${KIT}_RESOURCES
@@ -22,6 +27,7 @@ set(${KIT}_RESOURCES
 
 set(${KIT}_TARGET_LIBRARIES
   vtkSlicer${MODULE_NAME}ModuleLogic
+  vtkSlicerU70RoomOpcUaModuleLogic
   )
 
 #-----------------------------------------------------------------------------
